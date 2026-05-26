@@ -1,0 +1,33 @@
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# ── Security: block direct browser access to PHP source / DB ──────────────
+RewriteRule ^api/src(/|$)        - [F,L]
+RewriteRule ^api/migrations(/|$) - [F,L]
+RewriteRule ^api/storage(/|$)    - [F,L]
+
+# ── Route every /api/* request to the PHP front-controller ────────────────
+RewriteCond %{REQUEST_URI} ^/api(/|$)
+RewriteRule ^api(/.*)?$          api/index.php [QSA,L]
+
+# ── React SPA fallback – serve index.html for client-side routes ──────────
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^                    index.html [L]
+
+# ── PHP settings ──────────────────────────────────────────────────────────
+php_value upload_max_filesize 20M
+php_value post_max_size 20M
+php_value max_execution_time 60
+
+# ── Security headers ──────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Application environment variables ─────────────────────────────────────
+# IMPORTANT: Change CIQ_JWT_SECRET to a long random string before going live.
+SetEnv CIQ_JWT_SECRET "CHANGE-THIS-TO-A-LONG-RANDOM-SECRET-STRING-IN-PRODUCTION"
+SetEnv CIQ_DEBUG "0"

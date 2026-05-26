@@ -1,0 +1,80 @@
+
+> chain-iq-frontend@0.1.0 start
+> npm run migrate && concurrently -k -n api,web -c blue,green "npm run start:api" "npm run start:web"
+
+
+> chain-iq-frontend@0.1.0 migrate
+> cross-env PHPRC=./api/php.ini php api/migrate.php
+
+Applied migrations: (none)
+Current schema version: 26
+Discovered files:
+  - 0001_init.sql
+  - 0002_token_version.sql
+  - 0003_notifications.sql
+  - 0004_team_max_size.sql
+  - 0005_leads.sql
+  - 0006_features.sql
+  - 0007_phase_three.sql
+  - 0008_unify_people.sql
+  - 0009_trades_enabled.sql
+  - 0010_card_limits.sql
+  - 0011_card_details.sql
+  - 0012_crypto_addresses.sql
+  - 0013_cards_enabled.sql
+  - 0014_platform_settings.sql
+  - 0015_settings_history.sql
+  - 0016_user_preferences.sql
+  - 0017_user_avatar.sql
+  - 0018_password_changed_at.sql
+  - 0019_staff_plain_password.sql
+  - 0020_sent_notifications_log.sql
+  - 0021_notifications_log_id.sql
+  - 0022_transaction_fee.sql
+  - 0023_appointments.sql
+  - 0024_deposit_requests.sql
+  - 0025_org_soft_delete.sql
+  - 0026_signup_requests.sql
+[web] 
+[web] > chain-iq-frontend@0.1.0 start:web
+[web] > cross-env PORT=5000 HOST=0.0.0.0 DANGEROUSLY_DISABLE_HOST_CHECK=true DISABLE_ESLINT_PLUGIN=true WDS_SOCKET_PORT=0 react-scripts start
+[web] 
+[api] 
+[api] > chain-iq-frontend@0.1.0 start:api
+[api] > node scripts/start-api.js
+[api] 
+[api] [api] Applying migrations...
+[api] Applied migrations: (none)
+[api] Current schema version: 26
+[api] Discovered files:
+[api]   - 0001_init.sql
+[api]   - 0002_token_version.sql
+[api]   - 0003_notifications.sql
+[api]   - 0004_team_max_size.sql
+[api]   - 0005_leads.sql
+[api]   - 0006_features.sql
+[api]   - 0007_phase_three.sql
+[api]   - 0008_unify_people.sql
+[api]   - 0009_trades_enabled.sql
+[api]   - 0010_card_limits.sql
+[api]   - 0011_card_details.sql
+[api]   - 0012_crypto_addresses.sql
+[api]   - 0013_cards_enabled.sql
+[api]   - 0014_platform_settings.sql
+[api]   - 0015_settings_history.sql
+[api]   - 0016_user_preferences.sql
+[api]   - 0017_user_avatar.sql
+[api]   - 0018_password_changed_at.sql
+[api]   - 0019_staff_plain_password.sql
+[api]   - 0020_sent_notifications_log.sql
+[api]   - 0021_notifications_log_id.sql
+[api]   - 0022_transaction_fee.sql
+[api]   - 0023_appointments.sql
+[api]   - 0024_deposit_requests.sql
+[api]   - 0025_org_soft_delete.sql
+[api]   - 0026_signup_requests.sql
+[api] [api] Listening on http://0.0.0.0:8000
+[api] [Mon May 25 12:33:14 2026] Failed to listen on 0.0.0.0:8000 (reason: Address already in use)
+[api] npm run start:api exited with code 1
+--> Sending SIGTERM to other processes..
+[web] npm run start:web exited with code SIGTERM
